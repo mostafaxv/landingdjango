@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+        <!-- CSRF token for JavaScript -->
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+    <title>بهترین برنامه نویسان تهران را در شرکت آفاق پیدا کنید</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #e6e7eb;
+            font-family: IRANSans, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 26px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #02a36f;
+            padding: 40px;
+            border-radius: 40px;
+            color: #fff;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* بخش ویدیو */
+        .video-box {
+            width: 45%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .video-box video {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        /* فرم */
+        .form-box {
+            width: 50%;
+            text-align: center;
+        }
+
+        .form-box h1 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .form-box p {
+            font-size: 14px;
+            color: #f5f5f5;
+            margin-bottom: 20px;
+        }
+
+        /* فیلد و دکمه با عرض یکسان */
+        .input-long,
+        .button-long {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .button-long {
+            background: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .button-long:hover {
+            background: #f0f0f0;
+        }
+
+        .contact {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        /* دکمه ثابت تماس */
+        .call-button {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+
+            background: #02a36f;
+            color: #fff;
+            padding: 12px 18px;
+
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .call-button:hover {
+            background: #02885d;
+        }
+
+        .call-button-icon {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>بهترین برنامه نویسان تهران را در شرکت آفاق پیدا کنید</h2>
+
+<div class="container">
+
+    <!-- ویدیو -->
+    <div class="video-box">
+        <video controls poster="">
+            <source src="/static/video/sample.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- فرم -->
+    <div class="form-box">
+        <h1>بهترین برنامه نویسان تهران را در شرکت آفاق پیدا کنید</h1>
+        <p>برای مشاوره شماره تماس خود را وارد کنید</p>
+
+        <input id="phone" type="text"
+               class="input-long"
+               placeholder="شماره تماس خود را وارد کنید">
+
+        <button class="button-long" onclick="submitPhone()">ثبت درخواست</button>
+
+        <div class="contact">
+            <span>مرکز تماس شرکت آفاق</span>
+            <strong>02111111111</strong>
+        </div>
+    </div>
+
+</div>
+
+<!-- دکمه تماس پایین-چپ -->
+<a href="tel:02111111111" class="call-button">
+    <img src="/static/icons/phone.svg" class="call-button-icon" alt="phone">
+    مرکز تماس آفاق
+</a>
+
+<script>
+    function submitPhone() {
+        let phone = document.getElementById("phone").value;
+        const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        fetch("/submit/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": csrftoken
+            },
+            body: "phone=" + encodeURIComponent(phone)
+        })
+        .then(res => res.json())
+        .then(data => alert(data.message))
+        .catch(() => alert("خطا! لطفا دوباره تلاش کنید."));
+    }
+</script>
+
+</body>
+</html>
